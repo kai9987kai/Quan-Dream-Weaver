@@ -1,413 +1,278 @@
-# Quantum Dream Weaver v4.0
+# Quantum Dream Weaver — Studio 5
 
-**Quantum Dream Weaver v4.0** is a single-file browser-based generative art studio powered by TensorFlow.js. It explores random neural generator architectures, combines visual latent vectors with optional text embeddings, and produces abstract procedural images that can be evolved, scored, curated, remixed, saved, and reloaded.
+**An offline-capable neural generative art studio for exploring, evolving, blending and animating abstract visual worlds in your browser.**
 
-This version is a direct upgrade of the original Quantum Dream Weaver v3.2.2. It keeps the existing meta-exploration, text conditioning, latent interpolation, style reference, architecture liking, model admixture, save/load, and PNG export features while adding a modern interface, reproducible seeds, gallery tools, pattern scoring, session export/import, palettes, post-processing effects, safer TensorFlow memory handling, and richer exploration controls.
+[![Version](https://img.shields.io/badge/studio-5.0-7057d9)](QuantumDreamWeaver.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-browser-orange)](https://www.tensorflow.org/js)
+[![Verification](https://img.shields.io/badge/verification-62%20full%20%7C%2060%20compact-blue)](QuantumDreamWeaver-Verification/README.md)
 
----
+Quantum Dream Weaver combines seeded neural networks, quantum-inspired trigonometric modulation, procedural field rendering, optional language embeddings and interactive architecture search in a self-contained HTML application. Rather than asking a trained diffusion model to reproduce a familiar image, you explore the visual behaviour of randomly initialised generators, discover interesting latent regions, and curate your own evolving collection.
 
-## Features
+Studio 5 builds on v4.0 and the original v3.2.2 project, retaining the classic neural-pixel workflow while adding four field renderers, an expanded creative workspace, offline semantic conditioning, richer exploration, editable recipes, video recording and a reproducible browser verification suite.
 
-### Meta-generative exploration
+## Get started
 
-* Randomly samples neural generator architectures.
-* Runs multiple architecture generations per epoch.
-* Runs multiple latent nuance variations per architecture.
-* Supports finite or infinite exploration loops.
-* Allows search-space drift between epochs.
-* Can bias future exploration toward liked outputs or a style reference.
+| Edition | Download | Text conditioning | File size |
+| --- | --- | --- | ---: |
+| **Full / offline** | [QuantumDreamWeaver.html](https://raw.githubusercontent.com/kai9987kai/Quan-Dream-Weaver/main/QuantumDreamWeaver.html) | Embedded Universal Sentence Encoder Lite or local word hashing | ~40.26 MB |
+| **Compact** | [QuantumDreamWeaver-Compact.html](https://raw.githubusercontent.com/kai9987kai/Quan-Dream-Weaver/main/QuantumDreamWeaver-Compact.html) | Local hashing by default; optional semantic model download | ~2.59 MB |
 
-### TensorFlow.js neural generator
+Download either HTML file (save it locally if your browser shows source), then open it in a recent desktop browser. No installation, API key, account, package manager, build step or application server is required. Both editions share the same generator, workspace, project format and export tools. The full edition embeds the encoder graph, vocabulary and all seven weight shards; the compact edition is smaller and can work offline using local conditioning.
 
-* Runs fully in the browser using TensorFlow.js.
-* Uses a custom serializable `DynamicQuantumLayer`.
-* Supports dense neural generator blocks with optional residual connections.
-* Adds harmonic modulation for richer abstract textures.
-* Supports WebGL, WASM, or CPU TensorFlow.js backends.
-
-### Text-conditioned generation
-
-* Optional text prompt conditioning using Universal Sentence Encoder.
-* Visual latent vectors can be combined with 512-dimensional text embeddings.
-* Text embeddings are cached for faster repeated generation.
-* If no prompt is used, the system works as a pure visual latent generator.
-
-### Latent space tools
-
-* Generate new patterns from the current architecture.
-* Set latent point A and latent point B.
-* Interpolate smoothly between two visual latent points.
-* Run short traversal animations between nuance variations.
-* Run long latent animation with configurable FPS.
-
-### Artistic guidance
-
-* Like a pattern to keep its architecture and latent vector.
-* Maintain a pool of liked architectures for future mutation.
-* Set the current architecture as a style reference.
-* Remix from a style reference.
-* Automatically like high-scoring outputs with auto-curation.
-
-### Architecture admixture
-
-* Select two compatible architectures as A and B.
-* Blend matching model weights using an A/B mix slider.
-* Create a new admixture model from the averaged weights.
-
-### Pattern scoring
-
-Each generated image is analysed with lightweight visual metrics:
-
-* Entropy
-* Contrast
-* Edge flow
-* Symmetry
-* Balance
-* Overall score
-
-These scores can be used manually or with auto-curation to guide exploration.
-
-### Gallery and sessions
-
-* Pin outputs to a local gallery.
-* Batch-generate multiple variations and add them to the gallery.
-* Click gallery thumbnails to restore an output preview.
-* Export a session JSON containing UI settings, gallery thumbnails, metadata, and style reference.
-* Import a session JSON later.
-
-> Session files do not contain TensorFlow model weights. Use **Save Arch** separately for model export.
-
-### Export and persistence
-
-* Save generated patterns as PNG images.
-* Save TensorFlow.js model architecture and weights.
-* Save matching metadata JSON.
-* Load saved model JSON, weights BIN, and metadata JSON.
-* Persist UI settings in `localStorage`.
-* Reset UI settings when needed.
-
-### Visual styling
-
-* Light and dark themes.
-* Responsive three-column studio layout.
-* Pixel-art style canvas preview.
-* Multiple palette modes:
-
-  * Mono
-  * Aurora
-  * Plasma
-  * Ocean
-  * Ember
-  * Ink
-* Multiple post-processing effects:
-
-  * None
-  * Contrast+
-  * Dream Bloom
-  * Posterize
-  * Edge Glow
-
----
-
-## Demo
-
-Open the HTML file directly in a modern browser.
-
-No build step is required.
+Alternatively:
 
 ```bash
-# Example
-open quantum_dream_weaver_v4_advanced.html
+git clone https://github.com/kai9987kai/Quan-Dream-Weaver.git
+cd Quan-Dream-Weaver
 ```
 
-For best performance, use a Chromium-based browser with WebGL enabled.
+Open `QuantumDreamWeaver.html` (or the compact edition) directly, or serve the directory locally:
 
----
+```bash
+python -m http.server 8000
+```
 
-## Requirements
+Then open [http://localhost:8000/QuantumDreamWeaver.html](http://localhost:8000/QuantumDreamWeaver.html).
 
-Quantum Dream Weaver v4.0 is designed as a standalone browser app.
+## Highlights
 
-Required at runtime:
+| Capability | What you can do |
+| --- | --- |
+| Neural generation | Generate seeded, untrained TensorFlow.js networks with dynamic gates, optional residual blocks and harmonic modulation. |
+| Five renderers | Switch between Classic, Silk, Orbit, Terrain and Bloom. |
+| Creative controls | Adjust detail, twist, glow, palettes, effects, aspect ratio and native RGB output. |
+| Latent exploration | Map a 3 × 3 neighbourhood, capture A/B points, interpolate or animate. |
+| Architecture evolution | Search architectures over multiple epochs, mutate parent designs, guide search with style references and rank results. |
+| Weight admixture | Blend compatible generator weights and create a new model. |
+| Workspace | Use presets, undo/redo, comparison wipe, focus mode, history, gallery and editable recipes. |
+| Motion | Play a repeating field, continuous latent drift or A/B loop; record a video with supported browser codecs. |
+| Export | Save PNG, JPEG or WebP images up to a 4096-pixel long edge, session JSON, model files and recordings. |
+| Local compute | Choose CPU, embedded WASM or WebGL, with an explicit fallback when necessary. |
 
-* A modern browser
-* Internet access for CDN dependencies
-* WebGL recommended for faster TensorFlow.js execution
+## Renderers
 
-External libraries loaded from CDN:
+| Mode | Rendering approach |
+| --- | --- |
+| **Classic** | Original predicted neural pixel grid; supports native RGB and palette-mapped monochrome output. |
+| **Silk** | Accumulates light along sampled strands to create flowing structures. |
+| **Orbit** | Uses twisted rings and orbital forms. |
+| **Terrain** | Produces layered ridgelines and landscape-like fields. |
+| **Bloom** | Traces radial curves and organic, flower-like structures. |
 
-* TensorFlow.js
-* Universal Sentence Encoder for TensorFlow.js
+The four field renderers derive their geometry from 16 signed projections of the neural output and a residual contribution from the visual latent. Detail, twist and glow redraw the current field without requiring another architecture search.
 
----
+The palette editor supports seven custom colours and can extract colours from a local PNG, JPEG or WebP. The nine effect choices are None, Dream bloom, Contrast+, Posterize, Edge glow, Film grain, Chromatic, Mirror and Kaleidoscope.
 
-## Quick Start
+## Creative workflow
 
-1. Download or clone the project.
-2. Open `quantum_dream_weaver_v4_advanced.html` in your browser.
-3. Choose an image size, latent dimension, palette, and post effect.
-4. Optionally enter a text prompt such as:
+1. Choose a preset or renderer and adjust the palette, detail, twist and glow.
+2. Enter a text or numeric seed. Generate a new pattern; lock the seed to repeat a sample with the same model and settings.
+3. Optionally enter a prompt such as `cosmic flow, ethereal ruins, bioluminescent circuitry`. Use the local encoder or Universal Sentence Encoder.
+4. Open the latent map or generate a batch of new latents, nearby variations or palette studies.
+5. Like promising outputs to queue evolution parents, or pin them independently to the gallery.
+6. Set a style reference and use **Evolve** to search for new architectures.
+7. Use **Mix** for interpolation or compatible weight blending, then compare results, animate or export.
+8. Save a session and, where necessary, the three model files to preserve your work.
+
+## Neural architecture and exploration
+
+The generator is a classical, seeded neural network, not a pretrained image synthesis model or a quantum computer. Its architecture is sampled from configurable ranges for hidden blocks, units and modulation widths, with optional residual pathways and harmonic output modulation. The custom quantum-inspired layer uses trigonometric gates.
+
+Conceptually:
 
 ```text
-cosmic flow, ethereal ruins, bioluminescent circuitry
+Visual latent + optional 512-dimensional text features
+                         |
+                         v
+          Seeded TensorFlow.js generator
+      Dense blocks / dynamic gates / residual paths
+                 / harmonic modulation
+                         |
+                         v
+                Predicted pixel field
+                 /                 \
+         Classic pixels       Field projections
+                               / procedural geometry
+                 \                 /
+                  Palette and effects
+                         |
+                         v
+                Canvas / score / export
 ```
 
-5. Click **Start Meta-Exploration**.
-6. Like, pin, remix, interpolate, or save any generated pattern you enjoy.
+The sentence encoder is pretrained, but the visual generator itself is randomly initialised. Prompts condition abstract patterns; they do not guarantee semantic accuracy or depictions of particular objects. The local word-hashing encoder is deterministic but is not equivalent to a learned semantic encoder.
 
----
+### Evolve: architecture search
 
-## Controls Overview
+- Configure epochs, models per epoch and nuances per model. Zero epochs runs until stopped.
+- Adjust mutation strength, exploration temperature, architecture ranges and style-reference bias.
+- Like outputs to retain their architecture and visual latent as mutation parents.
+- Optionally vary palettes and effects, auto-like above a threshold, traverse nuances and finish on the best-scoring output.
+- Pause, resume or stop continuous search.
 
-### Meta-Exploration Control
+This is search and selection over generated architectures and inputs, not gradient-based visual model training. The five score components are entropy, contrast, edge strength, mirror symmetry and brightness balance. The combined score is a texture heuristic, not an objective measure of beauty, originality or prompt relevance.
 
-| Control         | Description                                                       |
-| --------------- | ----------------------------------------------------------------- |
-| Epochs          | Number of exploration epochs. Use `0` for infinite exploration.   |
-| Arch/Epoch      | Number of architecture candidates generated per epoch.            |
-| Nuances         | Number of latent variations generated per architecture.           |
-| Seed            | Text or number used for reproducible random exploration.          |
-| Backend         | TensorFlow.js backend: WebGL, WASM, or CPU.                       |
-| Mutation        | Controls how strongly architectures drift or mutate.              |
-| Temperature     | Controls variation intensity in sampling and latent perturbation. |
-| Style Bias      | Controls how much the style reference influences future search.   |
-| Auto-Like Score | Minimum score required for auto-curation.                         |
+### Mix: latent geometry and weight admixture
 
-### Architecture Search Space
+Capture visual latent A and B, or generate random endpoints. Choose linear, smoothstep or spherical interpolation. Both endpoints are interpreted by the active model and prompt.
 
-| Control                   | Description                                                       |
-| ------------------------- | ----------------------------------------------------------------- |
-| Min/Max Blocks            | Range for hidden quantum blocks.                                  |
-| Min/Max Units             | Range for dense layer width.                                      |
-| Min/Max Mod %             | Range for latent modulation units as a percentage of layer width. |
-| Residual quantum blocks   | Adds residual pathways around quantum blocks.                     |
-| Harmonic final modulation | Adds an extra harmonic modulation head before output.             |
+The latent map samples nine neighbours along two seeded, orthogonalised directions around the active visual latent while holding the prompt coordinates fixed. Select a neighbour and continue exploring.
 
-### Pattern Generation
-
-| Control                | Description                                        |
-| ---------------------- | -------------------------------------------------- |
-| Visual Latent Dim      | Size of the visual latent vector.                  |
-| Image Size             | Output image resolution in pixels.                 |
-| Palette                | Colour mapping for single-channel output.          |
-| Post Effect            | Visual post-processing effect.                     |
-| Animation FPS          | Target FPS for long latent animation.              |
-| Batch Variations       | Number of outputs created during batch generation. |
-| Native RGB output      | Makes the neural generator output RGB directly.    |
-| Long latent animation  | Continuously animates latent perturbations.        |
-| Short nuance traversal | Animates between first and last nuance in a loop.  |
-
----
-
-## Keyboard Shortcuts
-
-| Key   | Action                                         |
-| ----- | ---------------------------------------------- |
-| Space | Generate a new pattern with the current model. |
-| L     | Like the current pattern.                      |
-| S     | Save the current pattern as PNG.               |
-| Esc   | Stop exploration or animation.                 |
-
----
-
-## Saving and Loading Models
-
-### Save architecture
-
-Click **Save Arch** to export:
-
-* TensorFlow.js model JSON
-* TensorFlow.js weights BIN
-* Quantum Dream Weaver metadata JSON
-
-The metadata file includes architecture parameters, prompt state, image size, output mode, palette, post effect, seed, generation number, and timestamp.
-
-### Load architecture
-
-Click **Load Arch** and select all required files:
-
-* `model.json`
-* `model.weights.bin`
-* `model-metadata.json`
-
-The app restores the architecture, metadata, prompt settings, image size, and output settings, then generates a fresh preview.
-
----
-
-## Session Export vs Model Export
-
-Quantum Dream Weaver has two export systems:
-
-### Session Export
-
-Use **Export Session** to save:
-
-* UI settings
-* Seed
-* Gallery thumbnails
-* Style reference
-* Current metadata
-
-This is useful for saving a creative workspace.
-
-### Model Export
-
-Use **Save Arch** to save:
-
-* Actual TensorFlow.js model architecture
-* Model weights
-* Metadata needed to reload the model
-
-This is required if you want to preserve the generator itself.
-
----
-
-## Suggested Workflow
-
-1. Start with a small image size such as `64` or `96` for faster exploration.
-2. Enter a text prompt if you want semantic direction.
-3. Run one or two epochs.
-4. Like strong outputs.
-5. Set the best output as a style reference.
-6. Increase image size once the style feels promising.
-7. Use batch variations to generate a gallery.
-8. Save the strongest PNGs.
-9. Save the architecture if you want to preserve the generator.
-10. Export the session to preserve the creative workspace.
-
----
-
-## Performance Tips
-
-* Use WebGL backend for best performance.
-* Keep image size at `64`, `80`, or `96` while exploring.
-* Increase image size only when saving final outputs.
-* Avoid very large unit counts on slower machines.
-* Text conditioning loads Universal Sentence Encoder, which may take time on first use.
-* Native RGB output is heavier than palette-mapped mono output.
-
----
-
-## Project Structure
-
-This project can run as a single HTML file:
+Weight admixture uses compatible architectures with matching tensor shapes. Select A, generate a twin, select B and choose the blend amount. For corresponding weights, the blend is:
 
 ```text
-quantum-dream-weaver/
-├── quantum_dream_weaver_v4_advanced.html
-└── README.md
+W_mix = (1 - alpha) * W_A + alpha * W_B
 ```
 
-No bundler, package manager, build process, or server is required.
+A mixed or imported model needs its original weight files for exact restoration; a seed alone cannot recreate arbitrary mixed weights.
 
----
+## Workspace and controls
 
-## Technical Notes
+| Control | Purpose |
+| --- | --- |
+| Seed / lock / shuffle | Repeat a sample or deliberately choose another seed. |
+| Latent size | Configure 4–128 visual latent dimensions. |
+| Neural pixels | Configure the underlying neural grid, 16–256 pixels per side. |
+| Native RGB | Predict three channels instead of palette mapping a single channel in Classic. |
+| Compute backend | CPU, WebGL or WASM. |
+| Batch | Generate 1–24 variations; optionally rank by score. |
+| Interpolation | Linear, spherical or smoothstep. |
+| Motion | Set playback route, loop duration and target FPS. |
+| Comparison | Compare against a previous edit or chosen gallery item. |
+| Pin / Like | Save to gallery / add an evolution parent, respectively. |
 
-Quantum Dream Weaver v4.0 uses a browser-based neural generator rather than a pre-trained image diffusion model. Each generated pattern comes from an untrained randomly initialized neural network architecture. The creative behaviour comes from:
+The workspace retains up to 40 undo-history edits during the current page session, 36 recent gallery pins and 12 liked mutation parents. Settings use browser-local storage; gallery persistence uses IndexedDB when available. Export a portable backup rather than relying solely on browser storage.
 
-* Random architecture sampling
-* Custom quantum-inspired nonlinear layer modulation
-* Latent vector perturbation
-* Optional text embedding conditioning
-* Search-space drift
-* User-guided selection
-* Weight admixture
-* Palette and post-processing transformations
+### Keyboard shortcuts
 
-Because the models are randomly initialized, outputs are abstract, procedural, and exploratory rather than photorealistic.
+| Key | Action |
+| --- | --- |
+| Space | Generate |
+| P | Play / pause |
+| L | Like pattern |
+| G | Pin to gallery |
+| S | Quick PNG export |
+| F | Focus view |
+| Ctrl / Cmd + Z | Undo |
+| Esc | Close or stop |
+| ? | Studio help |
 
----
+## Animation and export
 
-## Browser Compatibility
+Motion settings offer a seamless field loop, continuous latent drift or a round trip between A and B. Playback uses a lower-resolution preview; pause to restore a full-detail still. Recording uses the browser's MediaRecorder support (WebM or MP4 where supported). Real-time throughput and codec availability vary by device; the configured FPS is a target, not a guarantee.
 
-Recommended:
+Image exports support PNG, JPEG and WebP with canvas size or preset long-edge sizes from 1080 to 4096 pixels. Field modes redraw geometry at the export resolution. Classic uses nearest-neighbour scaling of the original neural grid, so a 4096-pixel export does not imply a 4096-pixel neural prediction. Imported stills can only be resampled. PNG clipboard copying is also available subject to browser permissions.
 
-* Chrome
-* Edge
-* Brave
-* Other modern Chromium browsers
+## Saving, loading and compatibility
 
-Also expected to work in recent versions of Firefox and Safari, although TensorFlow.js backend support and performance may vary.
+| Export | Contents and purpose |
+| --- | --- |
+| **Project → Export session** | Workspace settings, current image, gallery, style reference, A/B points and recipes. |
+| **Project → Save model** | TensorFlow.js architecture JSON, binary weights and metadata JSON. Keep all three files together. |
+| **Image export** | A rendered artwork, not an editable neural generator. |
+| **Recording** | A rendered motion sequence, subject to codec support. |
 
----
+Use **Load model** and select all three model files together. Seeded standard v5 generators can be reconstructed from recipes; mixed or imported weights must be saved separately and loaded before recalling associated pins.
 
-## Troubleshooting
+Studio 5 accepts v4 and v5 session JSON and can load original v4 model files. Older v4 session pins store a rendered image and metadata, so they reopen as stills. A missing original latent cannot be reconstructed exactly from a thumbnail. Use the same application version, backend, dimensions and aspect ratio for closer reproduction; floating-point operations and browser rasterisation may vary across platforms.
 
-### The page is slow
+## Offline use, performance and privacy
 
-Try reducing:
+The full edition embeds the runtime, semantic encoder assets and other required resources. Semantic weights load into memory when first needed. The compact edition can generate offline with local hashing; choosing Universal Sentence Encoder requests model assets over the network and falls back to local hashing if unavailable. Prompt inference is performed on-device.
 
-* Image size
-* Max units
-* Max hidden blocks
-* Batch variation count
+For lower-powered hardware:
 
-Also use the WebGL backend if available.
+- Start with a 64 or 96 neural pixel grid, modest hidden widths and a small batch.
+- Use palette-mapped monochrome rather than native RGB when appropriate.
+- Compare CPU, WASM and WebGL on your device. WebGL performance depends on the browser, GPU and drivers.
+- Increase render resolution only when exporting; large models, recordings and 4096-pixel exports can temporarily consume substantial RAM.
+- If a model download appears incomplete, check that your browser allowed all three downloads.
+- If browser storage is unavailable, use session and model exports.
 
-### Text prompts take time to start
+A recent desktop Chromium browser is recommended. The included checks also cover narrow viewport layouts; native mobile browser behaviour, other browser engines, physical GPU performance and clipboard permissions are not comprehensively verified.
 
-The Universal Sentence Encoder model loads the first time a text prompt is used. After loading, prompt embeddings are cached.
+## Verification and reproducibility
 
-### Loading a model fails
+The repository includes an independent runnable Playwright verification harness, the original v4 fixture, recorded JSON results and component provenance.
 
-Make sure you selected all three saved files:
+| Recorded check | Result |
+| --- | --- |
+| Full edition browser suite | [62 passed](QuantumDreamWeaver-Verification/results.json) |
+| Compact edition browser suite | [60 passed](QuantumDreamWeaver-Verification/results-compact.json) |
+| Original v4 UI identifiers | 66 retained; none missing in the recorded checks |
+| Original v4 Classic rendering | Exact PNG data URL match for one fixture using identical weights and latent |
+| 50% model admixture | Maximum absolute error ~1.49e-8 against independent elementwise calculation |
+| WASM versus CPU | Maximum absolute error ~5.96e-8 in the recorded backend test |
+| Software WebGL versus CPU | Maximum absolute error ~1.28e-6 across 9,216 output elements |
+| Offline workflows | No HTTP requests during the recorded offline workflows |
+| High-resolution export | 4096 × 4096 PNG verified |
+| Responsive layouts | Six tested viewport sizes, from 320 × 650 to 1440 × 900 |
 
-* Model JSON
-* Weights BIN
-* Metadata JSON
+These are **repository-recorded results**, not a claim that every workflow or device has been exhaustively tested. The reports identify the application binaries by SHA-256 and record the test environment. The published runs used headless Chromium on Linux, including a separate SwiftShader software WebGL test. Physical GPU benchmarks, native mobile browsers, online compact encoder delivery and clipboard permissions are outside the reported coverage.
 
-The metadata file usually ends with `-metadata.json`.
+### Run the checks yourself
 
-### Admixture fails
+From the repository root, with Python 3.11+:
 
-Admixture requires both selected models to have matching:
+```bash
+cd QuantumDreamWeaver-Verification
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python check.py ../QuantumDreamWeaver.html
+python check.py ../QuantumDreamWeaver-Compact.html
+python webgl.py ../QuantumDreamWeaver.html
+```
 
-* Architecture
-* Input dimension
-* Image size
-* Output channels
-* Weight shapes
+The initial dependency installation needs network access. The browser test workflows themselves run offline. An existing Chromium executable can be selected with the `CHROMIUM` environment variable; set `USE_SWIFTSHADER=1` to request software WebGL. FFmpeg/ffprobe is optional for decoding and counting video frames.
 
-Select two compatible models before creating an admixture.
+See the [verification guide](QuantumDreamWeaver-Verification/README.md), [backend results](QuantumDreamWeaver-Verification/backend-results.json), [SHA-256 checksums](QuantumDreamWeaver-Verification/SHA256SUMS.txt) and [dependency provenance](QuantumDreamWeaver-Verification/provenance.json) for details.
 
----
-
-## Roadmap Ideas
-
-Potential future upgrades:
-
-* Animated GIF or WebM export
-* IndexedDB model library
-* Multi-style reference blending
-* Prompt interpolation
-* WebGPU backend support when available
-* Higher-resolution tiled rendering
-* Audio-reactive latent modulation
-* Evolution tree visualization
-* Side-by-side model comparison
-* Local dataset-based aesthetic scoring
-
----
-
-## License
-
-Add your preferred license here.
-
-Example:
+## Repository structure
 
 ```text
-MIT License
+Quan-Dream-Weaver/
+├── QuantumDreamWeaver.html
+├── QuantumDreamWeaver-Compact.html
+├── QuantumDreamWeaver-Verification/
+│   ├── QuantumDreamWeaver-v4.html
+│   ├── check.py
+│   ├── webgl.py
+│   ├── requirements.txt
+│   ├── results.json
+│   ├── results-compact.json
+│   ├── backend-results.json
+│   ├── provenance.json
+│   ├── SHA256SUMS.txt
+│   └── README.md
+├── README.md
+├── LICENSE
+├── SECURITY.md
+└── CODE_OF_CONDUCT.md
 ```
 
----
+## Research directions
 
-## Acknowledgements
+Potential future work, not implemented-feature claims:
 
-Built with:
+- Multi-objective novelty and diversity search alongside texture scoring.
+- Architecture lineage visualisation and reproducible evolution experiments.
+- Multi-reference blending and prompt-space interpolation.
+- Persistent model-weight library with portable, checksummed bundles.
+- Tiled high-resolution rendering and deterministic frame-sequence export.
+- Audio-reactive modulation and optional WebGPU acceleration.
+- Controlled evaluation of semantic conditioning, numerical stability and cross-device performance.
 
-* TensorFlow.js
-* Universal Sentence Encoder
-* Browser Canvas API
+## Contributing
 
-Quantum Dream Weaver is an experimental creative coding project for neural procedural art, latent exploration, and browser-based generative systems.
+Suggestions, reproducible bug reports and creative examples are welcome. When reporting a problem, include the edition, browser, compute backend, reproduction steps and seed or session where possible. Changes should preserve the Classic workflow and existing model/session compatibility, and include regression checks for affected features.
+
+See [security reporting](SECURITY.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+
+## License and acknowledgements
+
+Copyright © 2026 Kai Piper. Project source is licensed under the [MIT License](LICENSE). Bundled third-party components retain their respective licenses and notices; see the HTML notices and [provenance manifest](QuantumDreamWeaver-Verification/provenance.json).
+
+Built with [TensorFlow.js](https://www.tensorflow.org/js), [Universal Sentence Encoder for TensorFlow.js](https://github.com/tensorflow/tfjs-models/tree/master/universal-sentence-encoder), browser Canvas APIs and open-source web technologies.
+
+**Created by [Kai Piper](https://github.com/kai9987kai) · Experimental neural art, procedural rendering and interactive latent-space research.**
