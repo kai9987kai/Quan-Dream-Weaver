@@ -1,0 +1,281 @@
+{
+  "application": "QuantumDreamWeaver.html",
+  "sha256": "ca5c98a875dbb4d652e2b374f89fb6a6a51e26011aaa9927b1aa06b288c3ff1f",
+  "bytes": 40263771,
+  "offline": true,
+  "checks": [
+    {
+      "name": "Original UI identifiers",
+      "passed": true,
+      "original": 66,
+      "missing": []
+    },
+    {
+      "name": "Original v4 graph produces a result",
+      "passed": true
+    },
+    {
+      "name": "Original three-file model download",
+      "passed": true
+    },
+    {
+      "name": "Offline launch and twelve working previews",
+      "passed": true
+    },
+    {
+      "name": "Locked seed reproduces the same latent and PNG",
+      "passed": true
+    },
+    {
+      "name": "Unlocked generation produces a different pattern",
+      "passed": true
+    },
+    {
+      "name": "Undo and redo reconstruct exact pixels",
+      "passed": true
+    },
+    {
+      "name": "Comparison divider",
+      "passed": true
+    },
+    {
+      "name": "Focus and escape",
+      "passed": true
+    },
+    {
+      "name": "Five score components",
+      "passed": true
+    },
+    {
+      "name": "Light theme",
+      "passed": true
+    },
+    {
+      "name": "Four field renderers give distinct images",
+      "passed": true
+    },
+    {
+      "name": "Classic mode keeps native pixels",
+      "passed": true
+    },
+    {
+      "name": "Nine distinct Classic effects",
+      "passed": true
+    },
+    {
+      "name": "Live palette and effect changes retain the tensor count",
+      "passed": true,
+      "tensors": 27
+    },
+    {
+      "name": "Quick PNG download",
+      "passed": true
+    },
+    {
+      "name": "Sample a local image into seven colours",
+      "passed": true
+    },
+    {
+      "name": "Native RGB and 512-element offline text vector",
+      "passed": true
+    },
+    {
+      "name": "Text cache populated",
+      "passed": true
+    },
+    {
+      "name": "Switch to visual-only model",
+      "passed": true
+    },
+    {
+      "name": "Nine previews keep the current model intact",
+      "passed": true
+    },
+    {
+      "name": "Latent map axes are orthogonal",
+      "passed": true
+    },
+    {
+      "name": "Choose a neighbouring latent and retain graph dimensions",
+      "passed": true
+    },
+    {
+      "name": "Exact latent midpoint",
+      "passed": true
+    },
+    {
+      "name": "Spherical interpolation",
+      "passed": true
+    },
+    {
+      "name": "Twin and compatible weight selection",
+      "passed": true
+    },
+    {
+      "name": "50% admixture matches independent elementwise calculation",
+      "passed": true,
+      "max_absolute_error": 1.4901161193847656e-08
+    },
+    {
+      "name": "Download mixed model and metadata",
+      "passed": true
+    },
+    {
+      "name": "Mixed model save/load preserves canvas",
+      "passed": true,
+      "message": "Loaded model \u00b7 99,968 parameters"
+    },
+    {
+      "name": "Reference and liked parent",
+      "passed": true
+    },
+    {
+      "name": "Two epochs, micro traversal, best and auto curation",
+      "passed": true,
+      "log": "Finished \u00b7 4 samples \u00b7 Best score 19"
+    },
+    {
+      "name": "Pause continuous search",
+      "passed": true
+    },
+    {
+      "name": "Resume and stop continuous search",
+      "passed": true
+    },
+    {
+      "name": "Style remix",
+      "passed": true
+    },
+    {
+      "name": "Ranked batch",
+      "passed": true
+    },
+    {
+      "name": "Pin restores editable latent and image",
+      "passed": true
+    },
+    {
+      "name": "Session restores current canvas and gallery",
+      "passed": true
+    },
+    {
+      "name": "Invalid pin data rejected without replacing work",
+      "passed": true
+    },
+    {
+      "name": "Reload from browser storage",
+      "passed": true
+    },
+    {
+      "name": "Original v4 session and PNG open as a still",
+      "passed": true
+    },
+    {
+      "name": "Original v4 model loads",
+      "passed": true,
+      "message": "Loaded model \u00b7 139,486 parameters"
+    },
+    {
+      "name": "Original-vs-upgraded rendering parity for same v4 weights and latent",
+      "passed": true,
+      "png_data_url_sha256": "f7cae10bb8cf95699cfd555f6c33abc797c1bc9e03c966840897dd3e514ad78d"
+    },
+    {
+      "name": "Embedded WASM matches CPU within 1e-5",
+      "passed": true,
+      "max_absolute_error": 5.960464477539063e-08
+    },
+    {
+      "name": "WebGL selection or explicit CPU fallback",
+      "passed": true,
+      "backend": "cpu"
+    },
+    {
+      "name": "Semantic model loads only when needed",
+      "passed": true
+    },
+    {
+      "name": "Embedded Universal Sentence Encoder, offline",
+      "passed": true
+    },
+    {
+      "name": "A second semantic prompt reuses weights",
+      "passed": true,
+      "tensors": 88
+    },
+    {
+      "name": "4096 by 4096 PNG",
+      "passed": true,
+      "bytes": 31970375
+    },
+    {
+      "name": "JPEG export",
+      "passed": true
+    },
+    {
+      "name": "WEBP export",
+      "passed": true
+    },
+    {
+      "name": "Play and pause",
+      "passed": true
+    },
+    {
+      "name": "Latent drift releases temporary tensors",
+      "passed": true,
+      "tensors_before": 88,
+      "tensors_after": 88
+    },
+    {
+      "name": "A recorded sequence downloads",
+      "passed": true,
+      "bytes": 274372
+    },
+    {
+      "name": "Recorded video contains multiple decodable frames",
+      "passed": true,
+      "codec_name": "vp9",
+      "width": 960,
+      "height": 960,
+      "nb_read_frames": "20"
+    },
+    {
+      "name": "No HTTP requests during these workflows",
+      "passed": true,
+      "requests": []
+    },
+    {
+      "name": "Layout 1440 \u00d7 900",
+      "passed": true
+    },
+    {
+      "name": "Layout 1366 \u00d7 768",
+      "passed": true
+    },
+    {
+      "name": "Layout 1024 \u00d7 768",
+      "passed": true
+    },
+    {
+      "name": "Layout 800 \u00d7 900",
+      "passed": true
+    },
+    {
+      "name": "Layout 390 \u00d7 844",
+      "passed": true
+    },
+    {
+      "name": "Layout 320 \u00d7 650",
+      "passed": true
+    },
+    {
+      "name": "No uncaught page errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browser": "Chromium 138.0.7204.0",
+  "v4_sha256": "bd6e86fc4c98b7de36d57ae7cadd6a27df31632ed8e7fc56b23d9d9e62a67309",
+  "duration_s": 68.89,
+  "passed": 62
+}

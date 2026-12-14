@@ -1,0 +1,44 @@
+{
+  "app_sha256": "ca5c98a875dbb4d652e2b374f89fb6a6a51e26011aaa9927b1aa06b288c3ff1f",
+  "browser": "138.0.7204.0",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "elements": 9216,
+  "checks": [
+    {
+      "backend": "wasm",
+      "requested": "wasm",
+      "max_absolute_error": 5.960464477539063e-08,
+      "tensors": 27,
+      "passed": true
+    },
+    {
+      "backend": "webgl",
+      "requested": "webgl",
+      "max_absolute_error": 1.2814998626708984e-06,
+      "tensors": 27,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "requested": "cpu",
+      "max_absolute_error": 0.0,
+      "tensors": 27,
+      "passed": true
+    },
+    {
+      "backend": "wasm",
+      "requested": "wasm",
+      "max_absolute_error": 5.960464477539063e-08,
+      "tensors": 27,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "requested": "cpu",
+      "max_absolute_error": 0.0,
+      "tensors": 27,
+      "passed": true
+    }
+  ],
+  "errors": []
+}
